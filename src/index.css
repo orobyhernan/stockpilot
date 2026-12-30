@@ -1,0 +1,166 @@
+/* =========================================
+   1. Colors (light and dark)
+   ========================================= */
+:root {
+  --bg: #eef1f3;
+  --panel: #fff;
+  --ink: #17242e;
+  --line: #cfd7dd;
+  --rack: #1f4e79;
+  --on-rack: #fff;
+  --alert: #c4520a;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121a21;
+    --panel: #1b252e;
+    --ink: #e8eef2;
+    --line: #344350;
+    --rack: #7db2e0;
+    --on-rack: #0f1a24;
+    --alert: #ff9548;
+    color-scheme: dark;
+  }
+}
+
+/* =========================================
+   2. Base
+   ========================================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 16px/1.5 Barlow, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin: 0 0 16px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* =========================================
+   3. Layout
+   ========================================= */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  background: var(--panel);
+  border-bottom: 4px solid var(--rack);
+}
+
+header strong {
+  font-size: 1.4rem;
+  margin-right: auto;
+}
+
+main {
+  max-width: 960px;
+  margin: auto;
+  padding: 24px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* =========================================
+   4. Buttons and form fields
+   ========================================= */
+button,
+input,
+select {
+  font: inherit;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+button {
+  cursor: pointer;
+}
+
+button.primary,
+button[aria-current="page"] {
+  background: var(--rack);
+  border-color: var(--rack);
+  color: var(--on-rack);
+}
+
+:focus-visible {
+  outline: 3px solid var(--alert);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   5. Login
+   ========================================= */
+#login {
+  display: grid;
+  gap: 12px;
+  max-width: 340px;
+  margin: 12vh auto;
+}
+
+/* =========================================
+   6. Tables
+   ========================================= */
+.scroll {
+  overflow-x: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+
+/* =========================================
+   7. Stock level bar
+   ========================================= */
+.gauge {
+  width: 140px;
+  height: 10px;
+  background: var(--line);
+}
+
+.gauge i {
+  display: block;
+  height: 100%;
+  background: var(--rack);
+}
+
+.low {
+  color: var(--alert);
+  font-weight: 700;
+}
+
+.low .gauge i {
+  background: var(--alert);
+}
